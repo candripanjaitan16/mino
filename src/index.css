@@ -1,1 +1,8 @@
 @import "tailwindcss";
+
+/* kelas input bersama */
+@layer components {
+  .input {
+    @apply w-full bg-zinc-800 border border-zinc-700 focus:border-emerald-500 outline-none rounded-xl px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500;
+  }
+}

@@ -1,0 +1,20 @@
+[Unit]
+Description=Mino Server (chanthecno)
+After=network.target
+
+[Service]
+Type=simple
+User=mino
+WorkingDirectory=/opt/mino/server
+ExecStart=/opt/mino/server/mino-server
+Environment=MINO_PORT=:8080
+Environment=MINO_DATA_DIR=/var/lib/mino
+Environment=MINO_UPLOAD_DIR=/var/lib/mino/uploads
+Environment=MINO_STATIC_DIR=/opt/mino/dist
+Environment=MINO_MODEL_URL=http://127.0.0.1:8081
+Environment=MINO_MODEL_NAME=mino-gguf
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
